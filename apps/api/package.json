@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "jest --runInBand",
     "test:unit": "jest --selectProjects unit",
-    "test:e2e": "jest --runInBand --selectProjects e2e"
+    "test:e2e": "jest --runInBand --selectProjects e2e",
+    "openapi": "nest build && node dist/openapi.js"
   },
   "engines": {
     "node": ">=22"
