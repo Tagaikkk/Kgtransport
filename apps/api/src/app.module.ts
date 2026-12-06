@@ -11,7 +11,9 @@ import { BillingModule } from './modules/billing/billing.module';
 import { GarageModule } from './modules/garage/garage.module';
 import { GeoModule } from './modules/geo/geo.module';
 import { HealthModule } from './modules/health/health.controller';
+import { IntercityModule } from './modules/intercity/intercity.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 import { VerificationModule } from './modules/verification/verification.module';
@@ -39,6 +41,8 @@ export class AppModule {
         GeoModule,
         NotificationsModule,
         BillingModule,
+        IntercityModule,
+        ReviewsModule,
       ],
     };
   }
