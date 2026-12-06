@@ -23,3 +23,6 @@ final dioProvider = Provider<Dio>((ref) {
 });
 
 final fileUploaderProvider = Provider<FileUploader>((ref) => S3FileUploader(api: ref.watch(dioProvider)));
+
+/// Только в веб-демо: «готовый автопарк» — одобренный профиль и машины для всех разделов.
+final demoFleetProvider = Provider<Future<void> Function()?>((ref) => null);

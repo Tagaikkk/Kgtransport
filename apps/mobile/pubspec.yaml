@@ -45,6 +45,11 @@ dependencies:
     sdk: flutter
   flutter_web_plugins:
     sdk: flutter
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+  url_launcher: ^6.3.3
+  geolocator: ^14.1.2
+  clock: ^1.1.2
 
 dev_dependencies:
   flutter_test:

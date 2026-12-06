@@ -29,6 +29,10 @@ void main() {
 
     await tester.tap(find.text('Водитель'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('demoFleet')), findsOneWidget, reason: 'в демо можно сразу получить автопарк');
+    await tester.scrollUntilVisible(find.byKey(const Key('garageTile')), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byKey(const Key('garageTile')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('garageTile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('addVehicle')));
@@ -51,6 +55,9 @@ void main() {
     expect(find.textContaining('01KG777ABC'), findsWidgets);
 
     await tester.tap(find.byType(BackButton)); // pageBack() не знает BackButton из material_ui
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('verificationTile')), 200, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byKey(const Key('verificationTile')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('verificationTile')));
     await tester.pumpAndSettle();

@@ -10,6 +10,7 @@ import '../../../core/ui/widgets.dart';
 import '../../../core/utils/phone.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/auth_repository.dart';
+import 'auth_hero.dart';
 import 'login_controller.dart';
 
 class OtpPage extends ConsumerStatefulWidget {
@@ -76,40 +77,46 @@ class _OtpPageState extends ConsumerState<OtpPage> {
     final phone = formatKgPhone(otp.phone);
 
     return Scaffold(
-      appBar: AppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(l.otpTitle, style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(otp.channel == OtpChannel.whatsapp ? l.otpSentWhatsapp(phone) : l.otpSentSms(phone)),
-          const SizedBox(height: 24),
-          TextField(
-            key: const Key('otp'),
-            controller: _code,
-            autofocus: true,
-            enabled: !state.busy,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            maxLength: otp.codeLength,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 12),
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onChanged: (v) => _verify(v, otp.codeLength),
-            decoration: InputDecoration(
-              border: const OutlineInputBorder(),
-              counterText: '',
-              errorText: state.error == null ? null : errorText(context, state.error!),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AuthHero(compact: true, onBack: () => context.pop()),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 26, 24, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l.otpTitle, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 8),
+                  Text(otp.channel == OtpChannel.whatsapp ? l.otpSentWhatsapp(phone) : l.otpSentSms(phone)),
+                  const SizedBox(height: 24),
+                  TextField(
+                    key: const Key('otp'),
+                    controller: _code,
+                    autofocus: true,
+                    enabled: !state.busy,
+                    keyboardType: TextInputType.number,
+                    autofillHints: const [AutofillHints.oneTimeCode],
+                    maxLength: otp.codeLength,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(letterSpacing: 12),
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    onChanged: (v) => _verify(v, otp.codeLength),
+                    decoration: InputDecoration(counterText: '', errorText: state.error == null ? null : errorText(context, state.error!)),
+                  ),
+                  const SizedBox(height: 16),
+                  if (state.busy) const Center(child: CircularProgressIndicator()),
+                  TextButton(
+                    onPressed: _secondsLeft > 0 || state.busy ? null : _resend,
+                    child: Text(_secondsLeft > 0 ? l.resendIn(_secondsLeft) : l.resend),
+                  ),
+                  TextButton(onPressed: () => context.pop(), child: Text(l.changeNumber)),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 16),
-          if (state.busy) const Center(child: CircularProgressIndicator()),
-          TextButton(
-            onPressed: _secondsLeft > 0 || state.busy ? null : _resend,
-            child: Text(_secondsLeft > 0 ? l.resendIn(_secondsLeft) : l.resend),
-          ),
-          TextButton(onPressed: () => context.pop(), child: Text(l.changeNumber)),
-        ]),
+        ],
       ),
     );
   }

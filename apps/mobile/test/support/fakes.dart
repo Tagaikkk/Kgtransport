@@ -8,7 +8,15 @@ import 'package:kg_transport/features/auth/data/auth_repository_impl.dart';
 import 'package:kg_transport/features/auth/domain/auth_repository.dart';
 import 'package:kg_transport/features/garage/data/garage_repository_impl.dart';
 import 'package:kg_transport/features/garage/domain/vehicle.dart';
+import 'package:kg_transport/demo/demo_backend.dart';
+import 'package:kg_transport/demo/demo_market.dart';
+import 'package:kg_transport/features/cargo/data/cargo_repository_impl.dart';
+import 'package:kg_transport/features/geo/data/geo_repository_impl.dart';
+import 'package:kg_transport/features/intercity/data/intercity_repository_impl.dart';
+import 'package:kg_transport/features/notifications/data/notifications_repository_impl.dart';
 import 'package:kg_transport/features/profile/data/profile_repository_impl.dart';
+import 'package:kg_transport/features/special/data/special_repository_impl.dart';
+import 'package:kg_transport/features/wallet/data/wallet_repository_impl.dart';
 import 'package:kg_transport/features/profile/domain/profile.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -120,20 +128,34 @@ class FakeGarageRepository implements GarageRepository {
   Future<Vehicle> addPhoto(String vehicleId, String fileKey, {String kind = 'other'}) => throw UnimplementedError();
 }
 
+/// Рынок (рейсы, грузы, техника, кошелёк) — из демо, в памяти.
+DemoMarket testMarket() => DemoMarket(DemoBackend(() => 'ru'), () => 'ru');
+
 /// Приложение целиком, но вместо сети — фейковые репозитории.
 Widget testApp({
   FakeAuthRepository? auth,
   FakeProfileRepository? profile,
   FakeGarageRepository? garage,
+  DemoMarket? market,
   Widget child = const KgTransportApp(),
-}) =>
-    ProviderScope(
-      retry: (_, _) => null,
-      overrides: [
-        tokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
-        authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
-        profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
-        garageRepositoryProvider.overrideWithValue(garage ?? FakeGarageRepository()),
-      ],
-      child: child,
-    );
+}) {
+  final m = market ?? testMarket();
+  return ProviderScope(
+    retry: (_, _) => null,
+    overrides: [
+      tokenStorageProvider.overrideWithValue(InMemoryTokenStorage()),
+      authRepositoryProvider.overrideWithValue(auth ?? FakeAuthRepository()),
+      profileRepositoryProvider.overrideWithValue(profile ?? FakeProfileRepository()),
+      garageRepositoryProvider.overrideWithValue(garage ?? FakeGarageRepository()),
+      localityRepositoryProvider.overrideWithValue(m.geo),
+      locationServiceProvider.overrideWithValue(m.geo),
+      intercityRepositoryProvider.overrideWithValue(m.intercity),
+      cargoRepositoryProvider.overrideWithValue(m),
+      specialRepositoryProvider.overrideWithValue(m.special),
+      walletRepositoryProvider.overrideWithValue(m),
+      notificationsRepositoryProvider.overrideWithValue(m),
+      reviewsRepositoryProvider.overrideWithValue(m),
+    ],
+    child: child,
+  );
+}

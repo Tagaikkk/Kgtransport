@@ -40,6 +40,42 @@ class DemoBackend implements AuthRepository, ProfileRepository, GarageRepository
   ApiException _error(String code, int status, String ru, String ky, [Map<String, dynamic> details = const {}]) =>
       ApiException(code: code, status: status, message: _ky ? ky : ru, details: details);
 
+  // ------------------------------------------------- для рынка (DemoMarket)
+  String get userId => 'demo-user';
+  String? get userName => _fullName;
+  String get userPhone => _phone;
+
+  bool get driverApproved {
+    _tickModeration();
+    return _driverStatus == VerificationStatus.approved;
+  }
+
+  Vehicle? vehicleOf(String id) {
+    _tickModeration();
+    final v = _vehicles.where((x) => x.id == id).firstOrNull;
+    return v == null ? null : _toVehicle(v);
+  }
+
+  /// Кнопка демо «Готовый автопарк»: профиль одобрен, в гараже минивэн, Портер и автокран.
+  Future<void> seedFleet() async {
+    await _latency();
+    _fullName ??= _ky ? 'Демо айдоочу' : 'Демо водитель';
+    _driverStatus = VerificationStatus.approved;
+    _licenseNumber ??= 'AA1234567';
+    _licenseExpires ??= '2031-05-01';
+    final fleet = <(String, String, String, String, String, Map<String, num?>)>[
+      ('minivan', 'Toyota', 'Alphard', '01KG555DMO', 'белый', {'seats': 6}),
+      ('porter', 'Hyundai', 'Porter II', '01KG556DMO', 'синий', {'payload_kg': 1500}),
+      ('crane', 'Zoomlion', 'QY25V', '01KG557DMO', 'жёлтый', {'lift_capacity_t': 25, 'boom_reach_m': 31.5}),
+    ];
+    for (final (cat, make, model, plate, color, specs) in fleet) {
+      if (_vehicles.any((v) => v.plate == plate)) continue;
+      _vehicles.add(_Vehicle(id: _id('v'), categoryCode: cat, make: make, model: model, plate: plate, color: color, year: 2019, specs: specs)
+        ..status = VerificationStatus.approved);
+    }
+    _activeVehicleId ??= _vehicles.first.id;
+  }
+
   // ------------------------------------------------------------------ auth
   @override
   Future<bool> hasSession() async => _session;

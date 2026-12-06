@@ -105,5 +105,660 @@
   "demoNotice": "Демо: данные живут только в этой вкладке. Код для входа — 111111, документы «одобряются» через 15 сек.",
   "@demoNotice": {
     "description": "Полоса внизу экрана в веб-демо"
-  }
+  },
+  "newcomer": "Новичок",
+  "noName": "Без имени",
+  "call": "Позвонить",
+  "back": "Назад",
+  "locationUnavailable": "Не удалось определить местоположение — выберите точку на карте",
+  "pickPlaceHint": "Передвиньте карту, чтобы булавка встала на место, и укажите адрес или ориентир",
+  "address": "Адрес или ориентир",
+  "addressHint": "ул. Токтогула 100, у ворот",
+  "done": "Готово",
+  "searchLocality": "Город или село",
+  "popular": "Популярные",
+  "nothingFound": "Ничего не нашли",
+  "workBlockedBilling": "Нужен баланс или смена",
+  "workBlockedVerification": "Нужна проверка документов",
+  "openWallet": "Открыть кошелёк",
+  "reviewThanks": "Спасибо за отзыв!",
+  "rateTitle": "Оцените: {whom}",
+  "@rateTitle": {
+    "placeholders": {
+      "whom": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewComment": "Комментарий (необязательно)",
+  "send": "Отправить",
+  "tripScheduled": "По расписанию",
+  "tripInProgress": "В пути",
+  "tripCompleted": "Завершён",
+  "tripCancelled": "Отменён",
+  "bookingPending": "Ждёт водителя",
+  "bookingConfirmed": "Подтверждено",
+  "bookingRejected": "Отклонено",
+  "bookingCancelled": "Отменено",
+  "bookingCompleted": "Поездка завершена",
+  "bookingNoShow": "Не пришёл",
+  "cargoSearching": "Ищем водителя",
+  "cargoAssigned": "Водитель едет",
+  "cargoArrived": "Водитель на месте",
+  "cargoLoading": "Погрузка",
+  "cargoInTransit": "Везём груз",
+  "cargoCompleted": "Доставлено",
+  "cargoCancelled": "Отменён",
+  "cargoExpired": "Никто не откликнулся",
+  "actionArrived": "Я на месте",
+  "actionLoading": "Начать погрузку",
+  "actionInTransit": "Груз в пути",
+  "actionCompleted": "Доставил",
+  "cargoTypeMoving": "Переезд",
+  "cargoTypeConstruction": "Стройматериалы",
+  "cargoTypeFurniture": "Мебель",
+  "cargoTypeAppliances": "Техника",
+  "cargoTypeFood": "Продукты",
+  "cargoTypeOther": "Другое",
+  "equipmentFree": "Свободен",
+  "equipmentBusy": "Занят",
+  "equipmentOffline": "Не работает",
+  "requestPending": "Ждёт ответа",
+  "requestAccepted": "Принята",
+  "requestRejected": "Отклонена",
+  "requestInProgress": "Идут работы",
+  "requestCompleted": "Выполнена",
+  "requestCancelled": "Отменена",
+  "txTopup": "Пополнение",
+  "txShift": "Смена",
+  "txCommission": "Комиссия",
+  "txRefund": "Возврат комиссии",
+  "txBonus": "Бонус",
+  "txAdjustment": "Корректировка",
+  "nBookingRequested": "Новая заявка на рейс",
+  "nBookingConfirmed": "Водитель подтвердил бронь",
+  "nBookingRejected": "Водитель отклонил бронь",
+  "nBookingCancelled": "Пассажир отменил бронь",
+  "nTripCancelled": "Рейс отменён водителем",
+  "nTripStarted": "Рейс отправился",
+  "nTripCompleted": "Рейс завершён — оцените поездку",
+  "nOfferReceived": "Новое предложение по вашему грузу",
+  "nOfferAccepted": "Заказчик выбрал вас — заказ ваш!",
+  "nOrderCancelled": "Заказчик отменил заказ, комиссия возвращена",
+  "nCargoStatus": "Статус заказа изменился",
+  "nRequestReceived": "Новая заявка на технику",
+  "nRequestAccepted": "Владелец принял заявку",
+  "nRequestRejected": "Владелец отклонил заявку",
+  "nRequestCancelled": "Заказчик отменил заявку",
+  "nSpecialStatus": "Статус заявки изменился",
+  "nGeneric": "Уведомление",
+  "boomShort": "стрела",
+  "bucketShort": "ковш",
+  "tabHome": "Главная",
+  "tabActivity": "Мои",
+  "tabWallet": "Кошелёк",
+  "tabProfile": "Профиль",
+  "notifications": "Уведомления",
+  "noNotifications": "Пока тихо",
+  "noNotificationsHint": "Здесь появятся брони, предложения и статусы заказов",
+  "helloAnon": "Салам!",
+  "hello": "Салам, {name}!",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeClientSubtitle": "Поездка, груз или техника — найдём за минуты",
+  "homeDriverSubtitle": "Рабочий режим: заказы, рейсы и техника",
+  "whatToDo": "Что нужно сегодня?",
+  "intercityPitch": "Места в машине и посылки между городами и сёлами",
+  "cargoPitch": "Назовите цену — водители откликнутся",
+  "specialPitch": "Краны, экскаваторы и манипуляторы на карте",
+  "becomeDriverHint": "Есть машина или спецтехника? Переключитесь на «Водитель» и зарабатывайте",
+  "popularRoutes": "Популярные направления",
+  "shiftUntil": "смена до {time}",
+  "@shiftUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workingOnCommission": "работа с комиссией",
+  "needShift": "нужна смена",
+  "needBalance": "пополните баланс",
+  "documentsAndGarage": "Документы и гараж",
+  "startWorking": "Как начать работать",
+  "driverOnboardingHint": "Добавьте машину в гараж и загрузите документы — после проверки откроются заказы",
+  "myWork": "Работа",
+  "workIntercity": "Мои рейсы",
+  "workCargo": "Заказы рядом",
+  "workSpecial": "Моя техника",
+  "balance": "Баланс",
+  "topUp": "Пополнить",
+  "walletSubtitle": "Баланс для смен и комиссий. Заказчикам платить не нужно",
+  "workAccess": "Допуск к работе",
+  "history": "История",
+  "shiftActiveUntil": "Смена активна до {time} — заказы без комиссии",
+  "@shiftActiveUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "commissionPerDeal": "Без смены: комиссия {value} с каждой сделки",
+  "@commissionPerDeal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "minBalanceNeeded": "Чтобы брать заказы без смены, на балансе нужно от {sum}",
+  "@minBalanceNeeded": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "shiftRequiredHint": "В этом разделе работа только по сменам",
+  "moduleUnavailable": "Раздел временно недоступен",
+  "onShift": "На смене",
+  "canWork": "Можно работать",
+  "cannotWork": "Нет допуска",
+  "buyShift": "Смена {price} на {hours} ч",
+  "@buyShift": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "buyShiftTitle": "Купить смену: {module}",
+  "@buyShiftTitle": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "buyShiftMessage": "С баланса спишется {price}. {hours} часов — заказы без комиссии.",
+  "@buyShiftMessage": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "buy": "Купить",
+  "shiftBought": "Смена началась — удачной работы!",
+  "noTransactions": "Операций пока нет",
+  "topupDone": "Баланс пополнен на {sum}",
+  "@topupDone": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "topupNotCompleted": "Оплата не завершена — если деньги списались, они придут автоматически",
+  "waitingPayment": "Ждём подтверждения оплаты…",
+  "topupTitle": "Пополнение баланса",
+  "amount": "Сумма",
+  "amountRange": "От {min} до {max}",
+  "@amountRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentMethod": "Способ оплаты",
+  "noPaymentProviders": "Оплата временно недоступна",
+  "testPayment": "Тестовая оплата",
+  "freedomPayHint": "Карта, Элсом, О!Деньги, MegaPay",
+  "testPaymentHint": "Для разработки: деньги зачисляются сразу",
+  "payAmount": "Оплатить {sum}",
+  "@payAmount": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "support": "Поддержка",
+  "supportChat": "Написать в поддержку",
+  "supportHint": "WhatsApp, ежедневно 8:00–22:00",
+  "termsOfService": "Правила сервиса",
+  "logoutConfirm": "Выйти из аккаунта?",
+  "myOrders": "Мои заказы",
+  "moduleCargoShort": "Грузы",
+  "moduleSpecialShort": "Техника",
+  "perSeat": "за место",
+  "via": "Через",
+  "seatsBooked": "Занято {count} из {total}",
+  "@seatsBooked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "newRequests": "Новых заявок: {count}",
+  "@newRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seatsLeft": "Мест: {count}",
+  "@seatsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parcelsAccepted": "Берёт посылки",
+  "noBookings": "Поездок пока нет",
+  "noBookingsHint": "Найдите рейс по пути — водитель подтвердит бронь",
+  "findTrip": "Найти поездку",
+  "parcel": "Посылка",
+  "seatsCount": "Мест: {count}",
+  "@seatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickup": "Посадка",
+  "cancelBooking": "Отменить бронь",
+  "cancelBookingConfirm": "Отменить бронь?",
+  "rateDriver": "Оценить водителя",
+  "noTrips": "Рейсов пока нет",
+  "noTripsHint": "Опубликуйте рейс: маршрут, время и цена места — пассажиры найдут вас сами",
+  "newTrip": "Новый рейс",
+  "fromLabel": "Откуда",
+  "toLabel": "Куда",
+  "swap": "Поменять местами",
+  "anyDay": "Ближайшие",
+  "today": "Сегодня",
+  "tomorrow": "Завтра",
+  "pickDate": "Дата",
+  "passengers": "Пассажиров",
+  "sendParcel": "Отправить посылку",
+  "sendParcelHint": "Водитель передаст получателю",
+  "noTripsFound": "Рейсов не нашли",
+  "noTripsFoundHint": "Попробуйте другую дату или ближайший крупный город",
+  "tripsFound": "Найдено рейсов: {count}",
+  "@tripsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trip": "Рейс",
+  "tripsDone": "Поездок: {count}",
+  "@tripsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seatsFree": "Свободно {count} из {total} мест",
+  "@seatsFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "parcelPrice": "Посылка — {price}",
+  "@parcelPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsAfterConfirm": "Телефон водителя откроется после подтверждения брони",
+  "yourTrip": "Это ваш рейс",
+  "bookSeats": "Забронировать",
+  "seat": "Место",
+  "parcelWhat": "Что отправляете",
+  "recipientName": "Имя получателя",
+  "recipientPhone": "Телефон получателя",
+  "commentForDriver": "Комментарий водителю",
+  "total": "Итого",
+  "payDriverCash": "Оплата водителю при посадке",
+  "sendRequest": "Отправить заявку",
+  "bookingSent": "Заявка отправлена — ждём подтверждения водителя",
+  "tripPublished": "Рейс опубликован — пассажиры уже видят его",
+  "noIntercityVehicle": "Нет одобренной машины для межгорода",
+  "noIntercityVehicleHint": "Добавьте легковую машину, минивэн или микроавтобус и пройдите проверку",
+  "vehicle": "Машина",
+  "departure": "Отправление",
+  "route": "Маршрут",
+  "routeHint": "Цена места — от точки отправления до каждой остановки. Пассажир по пути платит разницу",
+  "stopN": "Остановка {n}",
+  "@stopN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "addStop": "Добавить остановку",
+  "pricesMustGrow": "Укажите цены: к концу маршрута цена не может уменьшаться",
+  "seatsAndParcels": "Места и посылки",
+  "seatsForSale": "Мест для пассажиров",
+  "takeParcels": "Беру посылки",
+  "parcelPriceLabel": "Цена посылки",
+  "details": "Подробности",
+  "pickupAddress": "Место посадки",
+  "pickupAddressHint": "Западный автовокзал, у кассы 3",
+  "tripComment": "Комментарий",
+  "tripCommentHint": "Кондиционер, багажник свободен",
+  "publishTrip": "Опубликовать рейс",
+  "seatPrice": "Цена места",
+  "expectedIncome": "Доход {sum}",
+  "@expectedIncome": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "passengersList": "Пассажиры и посылки",
+  "noPassengersYet": "Пока никого — заявки появятся здесь",
+  "startTrip": "Отправляюсь",
+  "cancelTrip": "Отменить рейс",
+  "cancelTripConfirm": "Отменить рейс?",
+  "cancelTripMessage": "Все пассажиры получат уведомление. Частые отмены снижают рейтинг",
+  "completeTrip": "Рейс завершён",
+  "reject": "Отклонить",
+  "confirm": "Подтвердить",
+  "loadersN": "грузчиков: {count}",
+  "@loadersN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "now": "Сейчас",
+  "toPickup": "{distance} до подачи",
+  "@toPickup": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "offersN": "Предложений: {count}",
+  "@offersN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noCargoOrders": "Заказов пока нет",
+  "newCargoOrder": "Заказать грузовое такси",
+  "noCargoJobs": "Пока нет заказов",
+  "noCargoJobsHint": "Выйдите на линию — заказы рядом появятся сразу",
+  "cargoOrderCreated": "Заказ опубликован — водители рядом уже видят его",
+  "pickupFrom": "Откуда забрать",
+  "deliverTo": "Куда доставить",
+  "whatWeCarry": "Что везём",
+  "cargoDescription": "Описание",
+  "cargoDescriptionHint": "Диван и 2 кресла, 3 этаж без лифта",
+  "weightKg": "Вес",
+  "loaders": "Грузчики",
+  "vehicleType": "Какая машина",
+  "anyVehicle": "Любая",
+  "when": "Когда",
+  "planTime": "Запланировать",
+  "yourPrice": "Ваша цена",
+  "suggestedPrice": "Обычно за такой заказ просят около {price}",
+  "@suggestedPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "apply": "Подставить",
+  "auctionHint": "Водители рядом увидят заказ и предложат свою цену или согласятся на вашу — вы выбираете",
+  "findDriver": "Найти водителя",
+  "cargoOrder": "Заказ",
+  "lookingForDrivers": "Ищем водителей рядом…",
+  "driversResponded": "Откликнулись: {count}",
+  "@driversResponded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchExpired": "Время поиска вышло",
+  "searchTimeLeft": "Поиск ещё {time}",
+  "@searchTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "raiseHint": "Никто не откликается? Поднимите цену — заказ поднимется в ленте",
+  "offers": "Предложения водителей",
+  "etaMinutes": "приедет через {minutes} мин",
+  "@etaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "counterOffer": "своя цена",
+  "atYourPrice": "за вашу цену",
+  "chooseDriver": "Выбрать за {price}",
+  "@chooseDriver": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelOrder": "Отменить заказ",
+  "cancelOrderConfirm": "Отменить заказ?",
+  "cancelAssignedHint": "Водитель уже едет к вам — предупредите его звонком",
+  "expiredHint": "За 30 минут никто не откликнулся. Попробуйте поднять цену или выбрать другую машину",
+  "fromCustomer": "от заказчика",
+  "releaseOrder": "Отказаться от заказа",
+  "releaseOrderConfirm": "Отказаться от заказа?",
+  "reason": "Причина",
+  "releaseHint": "Заказ вернётся в поиск, комиссия не возвращается",
+  "noCargoVehicle": "Нет одобренной грузовой машины",
+  "noCargoVehicleHint": "Добавьте портер, спринтер, грузовик или самосвал и пройдите проверку",
+  "online": "На линии",
+  "offline": "Не на линии",
+  "offlineHint": "Включите, чтобы видеть заказы рядом",
+  "myLocation": "Моё местоположение",
+  "whereAreYou": "Где вы сейчас?",
+  "changeLocation": "Изменить точку",
+  "currentOrder": "Текущий заказ",
+  "ordersNearby": "Заказы рядом",
+  "goOnlineToSee": "Выйдите на линию, чтобы увидеть заказы",
+  "noOrdersNearby": "Рядом пока нет заказов",
+  "noOrdersNearbyHint": "Список обновляется сам каждые несколько секунд",
+  "yourOfferSent": "Ваше предложение: {price}",
+  "@yourOfferSent": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "withdraw": "Отозвать",
+  "myPrice": "Своя цена",
+  "takeFor": "Беру за {price}",
+  "@takeFor": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "offerSent": "Предложение отправлено заказчику",
+  "offerYourPrice": "Предложить свою цену",
+  "customerOffers": "Заказчик предлагает {price}",
+  "@customerOffers": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "arriveIn": "Приеду через",
+  "min": "мин",
+  "sendOffer": "Отправить предложение",
+  "perHour": "/ч",
+  "shift": "смена",
+  "hoursN": "{hours} ч",
+  "@hoursN": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "rejectRequest": "Отклонить заявку?",
+  "accept": "Принять",
+  "startWork": "Начать работы",
+  "finishWork": "Работы выполнены",
+  "cancelRequest": "Отменить заявку",
+  "cancelRequestConfirm": "Отменить заявку?",
+  "rateOwner": "Оценить исполнителя",
+  "noEquipmentRequests": "Заявок на технику нет",
+  "openMap": "Открыть карту техники",
+  "noIncomingRequests": "Заявок пока нет",
+  "noIncomingRequestsHint": "Опубликуйте технику и поставьте статус «Свободен» — заказчики увидят её на карте",
+  "noEquipmentFound": "Техники по фильтрам не нашли",
+  "noEquipmentFoundHint": "Увеличьте радиус поиска или ослабьте фильтры",
+  "allEquipment": "Вся техника",
+  "searchHere": "Искать здесь",
+  "showMap": "Карта",
+  "showList": "Списком ({count})",
+  "@showList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "outsideRadius": "Обычно выезжает в радиусе {km} км — уточните у владельца",
+  "@outsideRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "any": "Любой",
+  "filters": "Фильтры",
+  "reset": "Сбросить",
+  "searchRadius": "Радиус поиска",
+  "onlyFree": "Только свободные",
+  "servesMyPoint": "Выезжает ко мне",
+  "servesMyPointHint": "Моя точка в радиусе подачи техники",
+  "showResults": "Показать",
+  "equipment": "Техника",
+  "pricePerHour": "Час работы",
+  "pricePerShift": "Смена (8 ч)",
+  "minOrder": "Минимальный заказ",
+  "withOperator": "С машинистом",
+  "withoutOperator": "Без машиниста",
+  "serviceRadius": "Выезжает в радиусе {km} км от базы",
+  "@serviceRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersDone": "Выполнено заказов: {count}",
+  "@ordersDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ownerContactsAfterAccept": "Телефон владельца откроется, когда он примет заявку",
+  "yourEquipment": "Это ваша техника",
+  "orderEquipment": "Заказать технику",
+  "workPlace": "Место работ",
+  "startTime": "Начало работ",
+  "hoursOfWork": "Часов работы",
+  "minHoursHint": "Минимум {hours} ч",
+  "@minHoursHint": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "workDescription": "Что нужно сделать",
+  "workDescriptionHint": "Поднять плиты на 4 этаж",
+  "estimate": "Ориентировочно",
+  "estimateHint": "Итог — по факту работ, оплата владельцу",
+  "requestSent": "Заявка отправлена владельцу техники",
+  "noSpecialVehicle": "Нет одобренной спецтехники",
+  "noSpecialVehicleHint": "Добавьте кран, экскаватор или другую технику в гараж и дождитесь проверки",
+  "incomingRequests": "Входящие заявки",
+  "onMap": "На карте",
+  "hidden": "Скрыта",
+  "putOnMap": "Разместить на карте",
+  "editListing": "Цены и база",
+  "listingSettings": "Объявление о технике",
+  "baseLocation": "База техники",
+  "serviceRadiusLabel": "Радиус выезда",
+  "prices": "Цены",
+  "pricesHint": "Укажите цену за час, за смену или обе",
+  "hoursShort": "ч",
+  "listingDescription": "Описание",
+  "listingDescriptionHint": "Опыт, доп. оборудование, условия",
+  "showOnMap": "Показывать на карте",
+  "showOnMapHint": "Клиенты увидят технику и смогут оставить заявку",
+  "listingNeeds": "Нужны база и хотя бы одна цена",
+  "listingPublished": "Техника на карте",
+  "listingSaved": "Сохранено",
+  "demoFleetTitle": "Демо: готовый автопарк",
+  "demoFleetHint": "Одобрим профиль и добавим минивэн, Портер и автокран — сразу пробуйте рейсы, грузы и спецтехнику",
+  "demoFleetButton": "Заполнить гараж",
+  "authTagline": "Поездки, грузы и спецтехника по всему Кыргызстану"
 }
