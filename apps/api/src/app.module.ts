@@ -7,8 +7,11 @@ import { RedisModule } from './infrastructure/redis/redis.module';
 import { StorageModule } from './infrastructure/storage/storage.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { BillingModule } from './modules/billing/billing.module';
 import { GarageModule } from './modules/garage/garage.module';
+import { GeoModule } from './modules/geo/geo.module';
 import { HealthModule } from './modules/health/health.controller';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 import { VerificationModule } from './modules/verification/verification.module';
@@ -33,6 +36,9 @@ export class AppModule {
         GarageModule,
         VerificationModule,
         AdminModule,
+        GeoModule,
+        NotificationsModule,
+        BillingModule,
       ],
     };
   }

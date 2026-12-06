@@ -16,6 +16,10 @@ export function testEnv(overrides: Record<string, string> = {}): Env {
     S3_ACCESS_KEY: 'test',
     S3_SECRET_KEY: 'test',
     S3_PUBLIC_BASE_URL: 'https://cdn.test/kgt-public',
+    PUBLIC_API_URL: 'https://api.test',
+    PAYMENTS_TEST_PROVIDER: 'true',
+    FREEDOMPAY_MERCHANT_ID: '555001',
+    FREEDOMPAY_SECRET_KEY: 'test-freedompay-secret',
     ...overrides,
   });
 }

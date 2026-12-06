@@ -43,6 +43,40 @@ const ru = {
   DOCUMENT_TARGET_MISMATCH: 'Документ не относится к этому объекту',
 
   ADMIN_INVALID_CREDENTIALS: 'Неверный email, пароль или код 2FA',
+
+  LOCALITY_NOT_FOUND: 'Населённый пункт не найден',
+
+  DRIVER_NOT_VERIFIED: 'Пройдите проверку документов водителя',
+  VEHICLE_NOT_APPROVED: 'Транспорт ещё не прошёл проверку',
+  VEHICLE_NOT_SUITABLE: 'Этот транспорт не подходит для раздела',
+  CANNOT_DEAL_WITH_SELF: 'Нельзя откликнуться на собственное объявление',
+
+  INSUFFICIENT_BALANCE: 'Недостаточно средств: нужно {required} сом, на балансе {balance} сом',
+  BALANCE_TOO_LOW: 'Пополните баланс до {min} сом или купите смену, чтобы брать заказы',
+  SHIFT_NOT_AVAILABLE: 'Смены для этого раздела не продаются',
+  SHIFT_REQUIRED: 'Купите смену, чтобы брать заказы в этом разделе',
+  AMOUNT_OUT_OF_RANGE: 'Сумма должна быть от {min} до {max} сом',
+  PAYMENT_PROVIDER_UNAVAILABLE: 'Этот способ оплаты временно недоступен',
+
+  ROUTE_INVALID: 'Проверьте маршрут: точки не должны повторяться, цена должна расти к концу маршрута',
+  DEPARTURE_IN_PAST: 'Время отправления уже прошло',
+  NOT_ENOUGH_SEATS: 'Недостаточно свободных мест: осталось {available}',
+  PARCELS_NOT_ACCEPTED: 'Водитель не берёт посылки в эту поездку',
+  BOOKING_ALREADY_EXISTS: 'У вас уже есть заявка на эту поездку',
+  SEGMENT_NOT_ON_ROUTE: 'Поездка не проходит через выбранные пункты',
+
+  ORDER_NOT_AVAILABLE: 'Заказ уже неактуален',
+  OFFER_NOT_AVAILABLE: 'Предложение больше не действует',
+  OFFER_ALREADY_SENT: 'Вы уже отправили предложение по этому заказу',
+  PRICE_MUST_INCREASE: 'Новая цена должна быть выше текущей',
+  DRIVER_HAS_ACTIVE_ORDER: 'Сначала завершите текущий заказ',
+
+  EQUIPMENT_UNAVAILABLE: 'Техника сейчас недоступна для заказа',
+  OUT_OF_SERVICE_AREA: 'Место работ за пределами радиуса подачи техники ({radius} км)',
+  REQUEST_ALREADY_EXISTS: 'У вас уже есть заявка на эту технику',
+
+  REVIEW_NOT_ALLOWED: 'Отзыв можно оставить только после завершённой поездки или заказа',
+  REVIEW_ALREADY_EXISTS: 'Вы уже оставили отзыв',
 } as const;
 
 export type ErrorCode = keyof typeof ru;
@@ -86,6 +120,40 @@ const ky: Record<ErrorCode, string> = {
   DOCUMENT_TARGET_MISMATCH: 'Документ бул объектиге тиешелүү эмес',
 
   ADMIN_INVALID_CREDENTIALS: 'Email, сырсөз же 2FA коду туура эмес',
+
+  LOCALITY_NOT_FOUND: 'Калктуу конуш табылган жок',
+
+  DRIVER_NOT_VERIFIED: 'Айдоочунун документтерин текшерүүдөн өткөрүңүз',
+  VEHICLE_NOT_APPROVED: 'Унаа текшерүүдөн өтө элек',
+  VEHICLE_NOT_SUITABLE: 'Бул унаа бул бөлүмгө туура келбейт',
+  CANNOT_DEAL_WITH_SELF: 'Өз жарыяңызга жооп берүүгө болбойт',
+
+  INSUFFICIENT_BALANCE: 'Каражат жетишсиз: {required} сом керек, балансыңызда {balance} сом',
+  BALANCE_TOO_LOW: 'Заказ алуу үчүн балансты {min} сомго чейин толуктаңыз же смена сатып алыңыз',
+  SHIFT_NOT_AVAILABLE: 'Бул бөлүм үчүн смена сатылбайт',
+  SHIFT_REQUIRED: 'Бул бөлүмдө заказ алуу үчүн смена сатып алыңыз',
+  AMOUNT_OUT_OF_RANGE: 'Сумма {min} сомдон {max} сомго чейин болушу керек',
+  PAYMENT_PROVIDER_UNAVAILABLE: 'Бул төлөм ыкмасы убактылуу жеткиликсиз',
+
+  ROUTE_INVALID: 'Маршрутту текшериңиз: пункттар кайталанбашы керек, баа маршруттун аягына карай өсүшү керек',
+  DEPARTURE_IN_PAST: 'Жөнөө убактысы өтүп кетти',
+  NOT_ENOUGH_SEATS: 'Бош орун жетишсиз: {available} калды',
+  PARCELS_NOT_ACCEPTED: 'Айдоочу бул сапарга посылка албайт',
+  BOOKING_ALREADY_EXISTS: 'Бул сапарга арызыңыз бар',
+  SEGMENT_NOT_ON_ROUTE: 'Сапар тандалган пункттар аркылуу өтпөйт',
+
+  ORDER_NOT_AVAILABLE: 'Заказ мындан ары актуалдуу эмес',
+  OFFER_NOT_AVAILABLE: 'Сунуш мындан ары жарактуу эмес',
+  OFFER_ALREADY_SENT: 'Бул заказ боюнча сунуш жөнөттүңүз',
+  PRICE_MUST_INCREASE: 'Жаңы баа азыркыдан жогору болушу керек',
+  DRIVER_HAS_ACTIVE_ORDER: 'Адегенде учурдагы заказды бүтүрүңүз',
+
+  EQUIPMENT_UNAVAILABLE: 'Техника азыр заказга жеткиликсиз',
+  OUT_OF_SERVICE_AREA: 'Иш орду техниканы жеткирүү радиусунан тышкары ({radius} км)',
+  REQUEST_ALREADY_EXISTS: 'Бул техникага арызыңыз бар',
+
+  REVIEW_NOT_ALLOWED: 'Пикирди сапар же заказ аяктагандан кийин гана калтырууга болот',
+  REVIEW_ALREADY_EXISTS: 'Пикир калтырдыңыз',
 };
 
 const dictionaries: Record<Locale, Record<ErrorCode, string>> = { ru, ky };

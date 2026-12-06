@@ -40,10 +40,25 @@ export const envSchema = z
     S3_BUCKET_PRIVATE: z.string().default('kgt-private'),
     /** Базовый URL публичного бакета/CDN: <base>/<file_key> */
     S3_PUBLIC_BASE_URL: z.string().min(1),
+
+    /** Внешний URL API — из него строятся адреса колбэков платёжных агрегаторов */
+    PUBLIC_API_URL: z.string().url().default('http://localhost:3000'),
+    /** Origins админ-панели через запятую */
+    CORS_ORIGINS: z.string().default(''),
+
+    /** Тестовый провайдер: пополнение проходит сразу, без денег. Только dev/staging. */
+    PAYMENTS_TEST_PROVIDER: bool.default(false),
+    FREEDOMPAY_API_URL: z.string().url().default('https://api.freedompay.kg'),
+    FREEDOMPAY_MERCHANT_ID: z.string().optional(),
+    FREEDOMPAY_SECRET_KEY: z.string().optional(),
+    FREEDOMPAY_TESTING_MODE: bool.default(true),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV === 'production' && env.OTP_PROVIDER === 'console') {
       ctx.addIssue({ code: 'custom', path: ['OTP_PROVIDER'], message: 'console OTP is forbidden in production' });
+    }
+    if (env.NODE_ENV === 'production' && env.PAYMENTS_TEST_PROVIDER) {
+      ctx.addIssue({ code: 'custom', path: ['PAYMENTS_TEST_PROVIDER'], message: 'test payment provider is forbidden in production' });
     }
     if (env.OTP_PROVIDER === 'live' && (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID)) {
       ctx.addIssue({ code: 'custom', path: ['WHATSAPP_TOKEN'], message: 'WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID are required for OTP_PROVIDER=live' });

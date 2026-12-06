@@ -11,6 +11,8 @@ export function configureApp(app: INestApplication, env: Env): void {
   app.useGlobalPipes(createValidationPipe());
   app.useGlobalFilters(new AllExceptionsFilter());
   app.enableShutdownHooks();
+  const origins = env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean);
+  if (origins.length) app.enableCors({ origin: origins, maxAge: 600 });
   if (env.TRUST_PROXY) (app as NestExpressApplication).set('trust proxy', 1);
   (app as NestExpressApplication).disable('x-powered-by');
 
