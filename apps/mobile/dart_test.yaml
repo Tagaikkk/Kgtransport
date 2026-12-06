@@ -1,0 +1,3 @@
+tags:
+  # тесты против запущенного backend: flutter test test/contract --dart-define=CONTRACT_API_URL=...
+  contract:

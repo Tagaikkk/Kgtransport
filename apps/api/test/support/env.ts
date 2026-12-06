@@ -1,0 +1,21 @@
+import { Env, loadEnv } from '../../src/config/env';
+
+export const TEST_DB = process.env.TEST_DATABASE_NAME ?? 'kgt_test';
+export const PG_ADMIN_URL = process.env.TEST_PG_ADMIN_URL ?? 'postgres://kgt:kgt@127.0.0.1:5432/postgres';
+export const TEST_DATABASE_URL = PG_ADMIN_URL.replace(/\/[^/]*$/, `/${TEST_DB}`);
+
+export function testEnv(overrides: Record<string, string> = {}): Env {
+  return loadEnv({
+    NODE_ENV: 'test',
+    DATABASE_URL: TEST_DATABASE_URL,
+    REDIS_URL: process.env.TEST_REDIS_URL ?? 'redis://127.0.0.1:6379/15',
+    JWT_ACCESS_SECRET: 'test-access-secret-0123456789abcdef0123',
+    ADMIN_JWT_SECRET: 'test-admin-secret-0123456789abcdef01234',
+    OTP_HMAC_SECRET: 'test-otp-hmac-secret-0123456789abcdef012',
+    OTP_TEST_CODES: '+996700000001:111111',
+    S3_ACCESS_KEY: 'test',
+    S3_SECRET_KEY: 'test',
+    S3_PUBLIC_BASE_URL: 'https://cdn.test/kgt-public',
+    ...overrides,
+  });
+}

@@ -1,0 +1,109 @@
+{
+  "@@locale": "ru",
+  "appTitle": "KG Transport",
+  "loginTitle": "Вход",
+  "loginSubtitle": "Введите номер телефона — пришлём код в WhatsApp",
+  "phoneLabel": "Номер телефона",
+  "phoneInvalid": "Введите 9 цифр номера",
+  "getCode": "Получить код",
+  "getCodeSms": "Получить код по SMS",
+  "otpTitle": "Код подтверждения",
+  "otpSentWhatsapp": "Отправили код в WhatsApp на {phone}",
+  "@otpSentWhatsapp": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpSentSms": "Отправили SMS с кодом на {phone}",
+  "@otpSentSms": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "resendIn": "Отправить снова через {seconds} с",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resend": "Отправить код снова",
+  "changeNumber": "Изменить номер",
+  "roleClient": "Заказчик",
+  "roleDriver": "Водитель",
+  "language": "Язык",
+  "yourName": "Ваше имя",
+  "save": "Сохранить",
+  "logout": "Выйти",
+  "myGarage": "Мой гараж",
+  "verification": "Проверка документов",
+  "moduleIntercity": "Межгород",
+  "moduleCargo": "Грузоперевозки",
+  "moduleSpecial": "Спецтехника",
+  "comingSoon": "Скоро",
+  "activeVehicle": "Активный транспорт",
+  "noActiveVehicle": "Выберите машину в гараже",
+  "addVehicle": "Добавить транспорт",
+  "emptyGarage": "В гараже пока нет транспорта",
+  "active": "Активная",
+  "makeActive": "Сделать активной",
+  "delete": "Удалить",
+  "category": "Категория",
+  "make": "Марка",
+  "model": "Модель",
+  "year": "Год выпуска",
+  "plate": "Госномер",
+  "plateHint": "01 KG 123 ABC",
+  "color": "Цвет",
+  "specSeats": "Пассажирских мест",
+  "specPayloadKg": "Грузоподъёмность, кг",
+  "specCargoVolumeM3": "Объём кузова, м³",
+  "specLiftCapacityT": "Грузоподъёмность крана, т",
+  "specBoomReachM": "Вылет стрелы, м",
+  "specBucketVolumeM3": "Объём ковша, м³",
+  "requiredField": "Обязательное поле",
+  "invalidNumber": "Введите число",
+  "photos": "Фото транспорта",
+  "addPhoto": "Добавить фото",
+  "statusDraft": "Черновик",
+  "statusPending": "На проверке",
+  "statusApproved": "Одобрено",
+  "statusRejected": "Отклонено",
+  "driverSection": "Водитель",
+  "vehiclesSection": "Транспорт",
+  "docDriverLicenseFront": "ВУ — лицевая сторона",
+  "docDriverLicenseBack": "ВУ — оборотная сторона",
+  "docSelfieWithLicense": "Селфи с ВУ в руке",
+  "docVehicleRegFront": "Техпаспорт — лицевая сторона",
+  "docVehicleRegBack": "Техпаспорт — оборотная сторона",
+  "docOperatorLicense": "Удостоверение машиниста",
+  "licenseNumber": "Номер ВУ",
+  "licenseExpires": "ВУ действует до",
+  "upload": "Загрузить",
+  "reupload": "Загрузить заново",
+  "submitForReview": "Отправить на проверку",
+  "rejectedReason": "Причина: {reason}",
+  "@rejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingHint": "Документы на проверке. Обычно это занимает до 24 часов.",
+  "approvedHint": "Проверка пройдена — можно принимать заказы",
+  "camera": "Камера",
+  "gallery": "Галерея",
+  "networkError": "Нет соединения с сервером",
+  "unknownError": "Что-то пошло не так",
+  "retry": "Повторить",
+  "demoNotice": "Демо: данные живут только в этой вкладке. Код для входа — 111111, документы «одобряются» через 15 сек.",
+  "@demoNotice": {
+    "description": "Полоса внизу экрана в веб-демо"
+  }
+}

@@ -1,0 +1,1366 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/api/v1/health": {
+            "get": {
+                "operationId": "HealthController_check",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "health"
+                ]
+            }
+        },
+        "/api/v1/auth/otp/request": {
+            "post": {
+                "operationId": "AuthController_requestOtp",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequestOtpDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/api/v1/auth/otp/verify": {
+            "post": {
+                "operationId": "AuthController_verifyOtp",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VerifyOtpDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/api/v1/auth/refresh": {
+            "post": {
+                "operationId": "AuthController_refresh",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RefreshDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/api/v1/auth/logout": {
+            "post": {
+                "operationId": "AuthController_logout",
+                "parameters": [],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "auth"
+                ]
+            }
+        },
+        "/api/v1/me": {
+            "get": {
+                "operationId": "MeController_me",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "profile"
+                ]
+            },
+            "patch": {
+                "operationId": "MeController_update",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateMeDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "profile"
+                ]
+            }
+        },
+        "/api/v1/me/role": {
+            "put": {
+                "operationId": "MeController_switchRole",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SwitchRoleDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "profile"
+                ]
+            }
+        },
+        "/api/v1/me/device": {
+            "put": {
+                "operationId": "MeController_device",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateDeviceDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "profile"
+                ]
+            }
+        },
+        "/api/v1/uploads/presign": {
+            "post": {
+                "operationId": "UploadsController_presign",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PresignUploadDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "uploads"
+                ]
+            }
+        },
+        "/api/v1/vehicle-categories": {
+            "get": {
+                "operationId": "CategoriesController_list",
+                "parameters": [
+                    {
+                        "name": "module",
+                        "required": false,
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "intercity",
+                                "cargo",
+                                "special"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "summary": "\u041f\u0443\u0431\u043b\u0438\u0447\u043d\u044b\u0439 \u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a: \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043a\u044d\u0448\u0438\u0440\u0443\u0435\u0442 \u0435\u0433\u043e \u0434\u043e \u0432\u0445\u043e\u0434\u0430.",
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/vehicles": {
+            "get": {
+                "operationId": "GarageController_list",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            },
+            "post": {
+                "operationId": "GarageController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateVehicleDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/vehicles/{id}": {
+            "get": {
+                "operationId": "GarageController_get",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            },
+            "patch": {
+                "operationId": "GarageController_update",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateVehicleDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            },
+            "delete": {
+                "operationId": "GarageController_archive",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/vehicles/{id}/photos": {
+            "post": {
+                "operationId": "GarageController_addPhoto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddPhotoDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/vehicles/{id}/photos/{photoId}": {
+            "delete": {
+                "operationId": "GarageController_deletePhoto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "photoId",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/active-vehicle": {
+            "put": {
+                "operationId": "GarageController_setActive",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SetActiveVehicleDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "garage"
+                ]
+            }
+        },
+        "/api/v1/me/verification": {
+            "get": {
+                "operationId": "VerificationController_status",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ]
+            }
+        },
+        "/api/v1/me/documents": {
+            "post": {
+                "operationId": "VerificationController_addDocument",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddDocumentDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ]
+            }
+        },
+        "/api/v1/me/verification/submit": {
+            "post": {
+                "operationId": "VerificationController_submit",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SubmitVerificationDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/queue": {
+            "get": {
+                "operationId": "AdminVerificationController_queue",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/drivers/{userId}": {
+            "get": {
+                "operationId": "AdminVerificationController_driver",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/vehicles/{id}": {
+            "get": {
+                "operationId": "AdminVerificationController_vehicle",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/drivers/{userId}/approve": {
+            "post": {
+                "operationId": "AdminVerificationController_approveDriver",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/drivers/{userId}/reject": {
+            "post": {
+                "operationId": "AdminVerificationController_rejectDriver",
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RejectDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/vehicles/{id}/approve": {
+            "post": {
+                "operationId": "AdminVerificationController_approveVehicle",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/verification/vehicles/{id}/reject": {
+            "post": {
+                "operationId": "AdminVerificationController_rejectVehicle",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RejectDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: verification"
+                ]
+            }
+        },
+        "/api/v1/admin/auth/login": {
+            "post": {
+                "operationId": "AdminController_login",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminLoginDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "admin: auth"
+                ]
+            }
+        },
+        "/api/v1/admin/me": {
+            "get": {
+                "operationId": "AdminController_me",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: auth"
+                ]
+            }
+        },
+        "/api/v1/admin/users/{id}/block": {
+            "post": {
+                "operationId": "AdminController_block",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BlockUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: auth"
+                ]
+            }
+        },
+        "/api/v1/admin/users/{id}/unblock": {
+            "post": {
+                "operationId": "AdminController_unblock",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BlockUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "security": [
+                    {
+                        "bearer": []
+                    }
+                ],
+                "tags": [
+                    "admin: auth"
+                ]
+            }
+        }
+    },
+    "info": {
+        "title": "KG Transport API",
+        "description": "\u041c\u0435\u0436\u0433\u043e\u0440\u043e\u0434 \u00b7 \u0413\u0440\u0443\u0437\u043e\u043f\u0435\u0440\u0435\u0432\u043e\u0437\u043a\u0438 \u00b7 \u0421\u043f\u0435\u0446\u0442\u0435\u0445\u043d\u0438\u043a\u0430. \u0421\u0443\u043c\u043c\u044b \u2014 \u0442\u044b\u0439\u044b\u043d\u044b, \u0434\u0430\u0442\u044b \u2014 ISO 8601 UTC, \u044f\u0437\u044b\u043a \u2014 Accept-Language: ru|ky.",
+        "version": "0.1.0",
+        "contact": {}
+    },
+    "tags": [],
+    "servers": [],
+    "components": {
+        "securitySchemes": {
+            "bearer": {
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "type": "http"
+            }
+        },
+        "schemas": {
+            "RequestOtpDto": {
+                "type": "object",
+                "properties": {
+                    "phone": {
+                        "type": "string",
+                        "description": "\u041b\u044e\u0431\u043e\u0439 \u0444\u043e\u0440\u043c\u0430\u0442 \u041a\u0420: \"+996 700 123 456\", \"0700123456\"",
+                        "maxLength": 24
+                    },
+                    "channel": {
+                        "type": "string",
+                        "enum": [
+                            "whatsapp",
+                            "sms"
+                        ]
+                    }
+                },
+                "required": [
+                    "phone"
+                ]
+            },
+            "DeviceDto": {
+                "type": "object",
+                "properties": {
+                    "device_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._:-]{8,64}$"
+                    },
+                    "platform": {
+                        "type": "string",
+                        "enum": [
+                            "android",
+                            "ios"
+                        ]
+                    },
+                    "app_version": {
+                        "type": "string",
+                        "maxLength": 20
+                    },
+                    "fcm_token": {
+                        "type": "string",
+                        "maxLength": 4096
+                    }
+                },
+                "required": [
+                    "device_id",
+                    "platform"
+                ]
+            },
+            "VerifyOtpDto": {
+                "type": "object",
+                "properties": {
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 24
+                    },
+                    "code": {
+                        "type": "string",
+                        "pattern": "^\\d{6}$"
+                    },
+                    "device": {
+                        "$ref": "#/components/schemas/DeviceDto"
+                    }
+                },
+                "required": [
+                    "phone",
+                    "code",
+                    "device"
+                ]
+            },
+            "RefreshDto": {
+                "type": "object",
+                "properties": {
+                    "refresh_token": {
+                        "type": "string",
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "refresh_token"
+                ]
+            },
+            "UpdateMeDto": {
+                "type": "object",
+                "properties": {
+                    "full_name": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 120
+                    },
+                    "locale": {
+                        "type": "string",
+                        "enum": [
+                            "ru",
+                            "ky"
+                        ]
+                    },
+                    "avatar_key": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "file_key \u0438\u0437 /uploads/presign (purpose=avatar); null \u2014 \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u0430\u0432\u0430\u0442\u0430\u0440",
+                        "maxLength": 200
+                    }
+                }
+            },
+            "SwitchRoleDto": {
+                "type": "object",
+                "properties": {
+                    "active_role": {
+                        "type": "string",
+                        "enum": [
+                            "client",
+                            "driver"
+                        ]
+                    }
+                },
+                "required": [
+                    "active_role"
+                ]
+            },
+            "UpdateDeviceDto": {
+                "type": "object",
+                "properties": {
+                    "fcm_token": {
+                        "type": "string",
+                        "maxLength": 4096
+                    },
+                    "app_version": {
+                        "type": "string",
+                        "maxLength": 20
+                    }
+                }
+            },
+            "PresignUploadDto": {
+                "type": "object",
+                "properties": {
+                    "purpose": {
+                        "type": "string",
+                        "enum": [
+                            "avatar",
+                            "vehicle_photo",
+                            "document"
+                        ]
+                    },
+                    "content_type": {
+                        "type": "string",
+                        "enum": [
+                            "image/jpeg",
+                            "image/png",
+                            "image/webp",
+                            "application/pdf"
+                        ]
+                    }
+                },
+                "required": [
+                    "purpose",
+                    "content_type"
+                ]
+            },
+            "VehicleSpecsDto": {
+                "type": "object",
+                "properties": {
+                    "seats": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 1,
+                        "maximum": 60
+                    },
+                    "payload_kg": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 50,
+                        "maximum": 100000
+                    },
+                    "cargo_volume_m3": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 0.1,
+                        "maximum": 9999
+                    },
+                    "lift_capacity_t": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 0.1,
+                        "maximum": 9999
+                    },
+                    "boom_reach_m": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 0.1,
+                        "maximum": 9999
+                    },
+                    "bucket_volume_m3": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 0.01,
+                        "maximum": 99
+                    }
+                }
+            },
+            "CreateVehicleDto": {
+                "type": "object",
+                "properties": {
+                    "category_code": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]{2,32}$"
+                    },
+                    "make": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                    },
+                    "model": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                    },
+                    "year": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 1960,
+                        "maximum": 2027
+                    },
+                    "color": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 32
+                    },
+                    "plate_number": {
+                        "type": "string",
+                        "description": "\u041b\u044e\u0431\u043e\u0439 \u0444\u043e\u0440\u043c\u0430\u0442: \"01 KG 123 ABC\" \u2192 \u043d\u043e\u0440\u043c\u0430\u043b\u0438\u0437\u0443\u0435\u0442\u0441\u044f \u0432 \"01KG123ABC\"",
+                        "minLength": 4,
+                        "maxLength": 20
+                    },
+                    "specs": {
+                        "$ref": "#/components/schemas/VehicleSpecsDto"
+                    },
+                    "extra_specs": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "description": "\u0414\u043e\u043f. \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0438 \u0432\u043d\u0435 \u0442\u0438\u043f\u0438\u0437\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u043a\u043e\u043b\u043e\u043d\u043e\u043a (\u0442\u0438\u043f \u043a\u0443\u0437\u043e\u0432\u0430, \u043d\u0430\u043b\u0438\u0447\u0438\u0435 \u0433\u0438\u0434\u0440\u043e\u0431\u043e\u0440\u0442\u0430 \u0438 \u0442.\u043f.)"
+                    }
+                },
+                "required": [
+                    "category_code",
+                    "make",
+                    "model",
+                    "plate_number"
+                ]
+            },
+            "UpdateVehicleDto": {
+                "type": "object",
+                "properties": {
+                    "category_code": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9_]{2,32}$"
+                    },
+                    "make": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                    },
+                    "model": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48
+                    },
+                    "year": {
+                        "type": "number",
+                        "nullable": true,
+                        "minimum": 1960,
+                        "maximum": 2027
+                    },
+                    "color": {
+                        "type": "string",
+                        "nullable": true,
+                        "maxLength": 32
+                    },
+                    "plate_number": {
+                        "type": "string",
+                        "minLength": 4,
+                        "maxLength": 20
+                    },
+                    "specs": {
+                        "$ref": "#/components/schemas/VehicleSpecsDto"
+                    },
+                    "extra_specs": {
+                        "type": "object",
+                        "additionalProperties": true
+                    }
+                }
+            },
+            "AddPhotoDto": {
+                "type": "object",
+                "properties": {
+                    "file_key": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "front",
+                            "side",
+                            "back",
+                            "interior",
+                            "other"
+                        ]
+                    }
+                },
+                "required": [
+                    "file_key"
+                ]
+            },
+            "SetActiveVehicleDto": {
+                "type": "object",
+                "properties": {
+                    "vehicle_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "vehicle_id"
+                ]
+            },
+            "AddDocumentDto": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "driver_license_front",
+                            "driver_license_back",
+                            "vehicle_reg_front",
+                            "vehicle_reg_back",
+                            "selfie_with_license",
+                            "operator_license"
+                        ]
+                    },
+                    "file_key": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "vehicle_id": {
+                        "type": "string",
+                        "description": "\u041e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u0435\u043d \u0434\u043b\u044f \u0442\u0435\u0445\u043f\u0430\u0441\u043f\u043e\u0440\u0442\u0430 (vehicle_reg_*), \u0437\u0430\u043f\u0440\u0435\u0449\u0451\u043d \u0434\u043b\u044f \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432 \u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "type",
+                    "file_key"
+                ]
+            },
+            "SubmitVerificationDto": {
+                "type": "object",
+                "properties": {
+                    "license_number": {
+                        "type": "string",
+                        "minLength": 5,
+                        "maxLength": 32
+                    },
+                    "license_categories": {
+                        "type": "string",
+                        "description": "\u041a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0412\u0423: \"B,C,CE\"",
+                        "pattern": "^(A1?|B1?|BE|C1?|C1?E|D1?|D1?E|M|TM|TB)(,(A1?|B1?|BE|C1?|C1?E|D1?|D1?E|M|TM|TB))*$"
+                    },
+                    "license_expires_at": {
+                        "type": "string",
+                        "description": "YYYY-MM-DD",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "vehicle_ids": {
+                        "description": "\u041a\u0430\u043a\u0438\u0435 \u043c\u0430\u0448\u0438\u043d\u044b \u043e\u0442\u043f\u0440\u0430\u0432\u0438\u0442\u044c; \u043d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u043e \u2014 \u0432\u0441\u0435 \u0447\u0435\u0440\u043d\u043e\u0432\u0438\u043a\u0438/\u043e\u0442\u043a\u043b\u043e\u043d\u0451\u043d\u043d\u044b\u0435",
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                }
+            },
+            "RejectDto": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 500
+                    },
+                    "document_ids": {
+                        "description": "\u041a\u0430\u043a\u0438\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b \u043f\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c; \u043d\u0435 \u0443\u043a\u0430\u0437\u0430\u043d\u043e \u2014 \u0432\u0441\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b \u043d\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0435",
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                },
+                "required": [
+                    "reason"
+                ]
+            },
+            "AdminLoginDto": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "format": "email"
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 8,
+                        "maxLength": 200
+                    },
+                    "totp_code": {
+                        "type": "string",
+                        "pattern": "^\\d{6}$"
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ]
+            },
+            "BlockUserDto": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 500
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,45 @@
+# Локальная разработка: docker compose -f infra/docker-compose.yml up -d
+# API запускается отдельно (npm run start:dev) — так быстрее цикл правок.
+name: kg-transport
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: kgt
+      POSTGRES_PASSWORD: kgt
+      POSTGRES_DB: kgt
+    ports: ["5432:5432"]
+    volumes: [pg-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kgt"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio12345
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+
+  # создаёт бакеты: публичный (фото авто, аватары) и приватный (документы)
+  minio-init:
+    image: minio/mc
+    depends_on: [minio]
+    entrypoint: >
+      /bin/sh -c "
+      until mc alias set local http://minio:9000 minio minio12345; do sleep 1; done;
+      mc mb -p local/kgt-public local/kgt-private;
+      mc anonymous set download local/kgt-public;
+      exit 0;"
+
+volumes:
+  pg-data:
+  minio-data:
