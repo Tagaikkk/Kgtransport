@@ -8,6 +8,7 @@ import { StorageModule } from './infrastructure/storage/storage.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { BillingModule } from './modules/billing/billing.module';
+import { CargoModule } from './modules/cargo/cargo.module';
 import { GarageModule } from './modules/garage/garage.module';
 import { GeoModule } from './modules/geo/geo.module';
 import { HealthModule } from './modules/health/health.controller';
@@ -43,6 +44,7 @@ export class AppModule {
         BillingModule,
         IntercityModule,
         ReviewsModule,
+        CargoModule,
       ],
     };
   }

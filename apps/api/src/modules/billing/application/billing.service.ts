@@ -12,7 +12,7 @@ export interface CommissionInput {
   driverId: string;
   module: ServiceModule;
   categoryCode: string | null;
-  /** 'booking' | 'cargo_order' | 'equipment_request' */
+  /** 'booking' | 'cargo_offer' | 'equipment_request' — ключ идемпотентности комиссии */
   refType: string;
   refId: string;
   price: number;
@@ -48,6 +48,21 @@ export class BillingService {
     if (access.allowed) return;
     if (access.reason === 'BALANCE_TOO_LOW') throw new AppError('BALANCE_TOO_LOW', 402, { params: { min: formatSom(tariff!.minBalanceToWork) } });
     throw new AppError('SHIFT_REQUIRED', 402);
+  }
+
+  /**
+   * Перед откликом с конкретной ценой: допуск к работе и хватит ли баланса на комиссию,
+   * чтобы заказчик не выбрал водителя, который потом не сможет принять заказ.
+   */
+  async ensureCanTakeDeal(driverId: string, module: ServiceModule, categoryCode: string | null, price: number): Promise<void> {
+    await this.ensureCanWork(driverId, module, categoryCode);
+    const tariff = await this.ledger.tariff(this.db, module, categoryCode);
+    if (!tariff || !chargesCommission(tariff) || (await this.ledger.hasActiveShift(this.db, driverId, module))) return;
+    const amount = commissionFor(tariff, price);
+    const wallet = await this.ledger.userWallet(this.db, driverId);
+    if (!canDebit(wallet, amount)) {
+      throw new AppError('INSUFFICIENT_BALANCE', 402, { params: { required: formatSom(amount), balance: formatSom(wallet.balance) } });
+    }
   }
 
   /**

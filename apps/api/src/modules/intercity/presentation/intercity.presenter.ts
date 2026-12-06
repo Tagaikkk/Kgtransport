@@ -1,16 +1,6 @@
 import { StorageService } from '../../../infrastructure/storage/storage.service';
-import { BookingView, DriverCard, TripView, VehicleCard } from '../infrastructure/intercity.repository';
-
-export const presentDriver = (d: DriverCard, showPhone: boolean) => ({
-  id: d.id, name: d.name, rating: d.rating, rating_count: d.ratingCount, completed_count: d.completedCount,
-  phone: showPhone ? d.phone : null,
-});
-
-export const presentVehicle = (v: VehicleCard, storage: StorageService, showPlate: boolean) => ({
-  id: v.id, category_code: v.categoryCode, make: v.make, model: v.model, color: v.color,
-  plate_number: showPlate ? v.plateNumber : null,
-  photo_url: v.photoKey ? storage.publicUrl(v.photoKey) : null,
-});
+import { presentDriver, presentVehicle } from '../../../shared/market/party';
+import { BookingView, TripView } from '../infrastructure/intercity.repository';
 
 const place = (p: TripView['route'][number]['place']) => ({ id: p.id, name_ru: p.nameRu, name_ky: p.nameKy });
 

@@ -4,28 +4,10 @@ import { DB, Db, DbOrTx } from '../../../infrastructure/db/db.module';
 import { isUniqueViolation } from '../../../shared/db-errors';
 import { AppError } from '../../../shared/errors/app-error';
 import { LatLng } from '../../../shared/geo/geo';
+import { DriverCard, numOrNull, PARTY_COLUMNS, PartyRow, toDriverCard, toVehicleCard, VehicleCard } from '../../../shared/market/party';
 import { BookingKind, BookingStatus, RoutePoint, TripStatus } from '../domain/route';
 
 export interface PlaceName { id: number; nameRu: string; nameKy: string }
-
-export interface DriverCard {
-  id: string;
-  name: string | null;
-  phone: string;
-  rating: number | null;
-  ratingCount: number;
-  completedCount: number;
-}
-
-export interface VehicleCard {
-  id: string;
-  categoryCode: string;
-  make: string;
-  model: string;
-  color: string | null;
-  plateNumber: string;
-  photoKey: string | null;
-}
 
 export interface TripView {
   id: string;
@@ -71,29 +53,7 @@ export interface LockedBooking {
   seats: number; priceTotal: number; tripStatus: TripStatus; categoryCode: string;
 }
 
-const num = (v: unknown) => (v === null || v === undefined ? null : Number(v));
-
-/** Общие колонки карточки водителя и машины: алиасы u (users), d (driver_profiles), v (vehicles). */
-const PARTY_COLUMNS = sql`
-  u.id AS driver_id, u.full_name AS driver_name, u.phone AS driver_phone,
-  d.rating AS driver_rating, d.rating_count AS driver_rating_count, d.completed_count AS driver_completed,
-  v.id AS vehicle_id, v.category_code, v.make, v.model, v.color, v.plate_number,
-  (SELECT p.file_key FROM vehicle_photos p WHERE p.vehicle_id = v.id ORDER BY p.sort_order, p.created_at LIMIT 1) AS photo_key`;
-
-type PartyRow = {
-  driver_id: string; driver_name: string | null; driver_phone: string; driver_rating: string | null; driver_rating_count: number;
-  driver_completed: number; vehicle_id: string; category_code: string; make: string; model: string; color: string | null;
-  plate_number: string; photo_key: string | null;
-};
-
-export const toDriverCard = (r: PartyRow): DriverCard => ({
-  id: r.driver_id, name: r.driver_name, phone: r.driver_phone, rating: num(r.driver_rating),
-  ratingCount: r.driver_rating_count ?? 0, completedCount: r.driver_completed ?? 0,
-});
-
-export const toVehicleCard = (r: PartyRow): VehicleCard => ({
-  id: r.vehicle_id, categoryCode: r.category_code, make: r.make, model: r.model, color: r.color, plateNumber: r.plate_number, photoKey: r.photo_key,
-});
+const num = numOrNull;
 
 type TripRow = PartyRow & {
   id: string; departure_at: Date; status: TripStatus; seats_total: number; seats_available: number; price_per_seat: string;
